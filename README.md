@@ -13,3 +13,8 @@ Se deben colocar en local (ignorados por `.gitignore`) en la ruta:
 - `AGENTS.md`: reglas y límites del agente
 - `ia/sesiones/`: registros de sesiones con IA revisados
 - `BITACORA.md`: tiempos, desiciones, verificaciones y pendientes
+- `DIAGNOSTICO.md`: análisis tecnico basado en la lectura de los anexos locales
+- `TRIAGE.md`: decisiones operativas con prioridad, tiempos, escalamientos y límites explícitos
+- `CLIENTE.md`: audiencia, tono, límite de líneas y hora operativa
+- `SALIDA.txt`: script encargado de leer los tres anexos locales y genere un resumen de turno, acompañado de pruebas automaticas y documentacion breve de ejecución
+- `MEJORA.md`: problema adicional solucionado y documentado
