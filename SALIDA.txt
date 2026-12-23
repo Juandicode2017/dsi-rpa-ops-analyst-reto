@@ -1,0 +1,16 @@
+ANEXO A — ANÁLISIS DE LOGS
+DEBUG: 2
+INFO: 20
+WARN: 4
+ERROR: 12
+FATAL: 1
+Primer ERROR UTC: 2026-10-17 02:31:14
+Primer ERROR Colombia (UTC-5): 2026-10-16 21:31:14
+Datos sensibles: no se incluyen mensajes ni valores de pacientes.
+Limitación: se cuentan solo los registros disponibles; las 187 líneas resumidas no se reconstruyen.
+
+ANEXO B — MÉTRICAS DE BOTS
+Análisis no disponible: las métricas CSV no están implementadas.
+
+ANEXO C — ESTADO DE COLAS
+Análisis no disponible: el análisis de colas no está implementado.

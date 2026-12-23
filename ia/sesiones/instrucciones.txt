@@ -1,0 +1,81 @@
+# INSTRUCCIONES DEL PROYECTO — ANALIZADOR RPA
+
+## 1. Objetivo
+
+Este proyecto permite analizar información operativa de procesos RPA mediante Python, utilizando tres anexos de datos:
+
+- Anexo A: logs de ejecución de bots.
+- Anexo B: métricas de rendimiento y cumplimiento de bots.
+- Anexo C: estado de colas RabbitMQ y Dead Letter Queues (DLQ).
+
+El objetivo es identificar incidentes, detectar anomalías y generar un informe consolidado de resultados.
+
+## 2. Funcionamiento del código
+
+El punto de entrada del programa es:
+
+`src/analizador.py`
+
+Al ejecutarlo, el sistema debe:
+
+1. Localizar los archivos de entrada dentro de `anexos/`.
+2. Procesar los logs del Anexo A.
+3. Contabilizar los niveles DEBUG, INFO, WARN, ERROR y FATAL.
+4. Identificar el primer ERROR y convertir su hora UTC a Colombia (UTC-5).
+5. Enmascarar información sensible de pacientes.
+6. Analizar el Anexo B para detectar incrementos de duración superiores al 50 % y días con éxito inferior al 100 %.
+7. Analizar el Anexo C para identificar colas sin consumidores y DLQ con más de 100 mensajes.
+8. Consolidar los resultados en `SALIDA.txt`.
+
+## 3. Ejecución
+
+Requisitos:
+- Python 3.10 o superior.
+- No requiere dependencias externas, salvo que se documente expresamente alguna adicional.
+
+Ejecutar desde la raíz del proyecto:
+
+`python -m src.analizador`
+
+Ejecutar las pruebas:
+
+`python -m unittest discover -s tests -v`
+
+Consultar los resultados:
+
+`notepad SALIDA.txt`
+
+## 4. Estructura del proyecto
+
+- `src/`: código fuente del analizador.
+- `tests/`: pruebas automatizadas.
+- `anexos/`: archivos de entrada originales.
+- `SALIDA.txt`: informe generado automáticamente.
+- `README.md`: documentación de ejecución.
+- `BITACORA.md`: registro de decisiones, uso de IA y verificaciones.
+
+Los nombres reales de los archivos de entrada deben coincidir con los configurados en el código.
+
+## 5. Reglas de seguridad
+
+- Nunca publicar los anexos originales.
+- No modificar los archivos de entrada.
+- No mostrar información personal o clínica en consola ni en informes.
+- Utilizar datos ficticios en las pruebas.
+- No inventar registros ni reconstruir información omitida.
+- No ejecutar cambios sobre sistemas productivos.
+- Validar los resultados antes de utilizarlos para tomar decisiones operativas.
+
+## 6. Reglas para agentes de IA
+
+- Revisar el código existente antes de modificarlo.
+- No eliminar funcionalidades que ya hayan sido verificadas.
+- Mantener el código modular y documentado.
+- Ejecutar las pruebas después de cada cambio.
+- No afirmar que una funcionalidad está terminada sin haberla probado.
+- Informar errores, limitaciones y supuestos.
+- No realizar commits automáticamente sin autorización.
+
+## 7. Resultado esperado
+
+El proyecto debe permitir ejecutar un análisis reproducible de los tres anexos y generar `SALIDA.txt` con resultados organizados, verificables y sin exposición de información sensible.
